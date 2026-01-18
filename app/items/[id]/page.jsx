@@ -3,93 +3,79 @@ import Navbar from '../../../components/Navbar';
 import Footer from '../../../components/Footer';
 
 async function getItem(id) {
-    // In a real application, this would call an external API
-    // For now, we'll simulate with static data
+    // Fetch item from the API
     try {
-        // For production builds, use static data to avoid dynamic server usage
-        // In development, we can still call the API
-        if (process.env.NODE_ENV === 'production') {
-            // Return mock data for production builds
-            const items = [
-                {
-                    id: 1,
-                    name: 'Laptop',
-                    description: 'High-performance laptop for work and gaming',
-                    price: 1299.99,
-                    imageUrl: 'https://via.placeholder.com/600x400'
-                },
-                {
-                    id: 2,
-                    name: 'Smartphone',
-                    description: 'Latest model smartphone with advanced features',
-                    price: 899.99,
-                    imageUrl: 'https://via.placeholder.com/600x400'
-                },
-                {
-                    id: 3,
-                    name: 'Headphones',
-                    description: 'Noise-cancelling wireless headphones',
-                    price: 299.99,
-                    imageUrl: 'https://via.placeholder.com/600x400'
-                },
-                {
-                    id: 4,
-                    name: 'Tablet',
-                    description: 'Lightweight tablet for entertainment and productivity',
-                    price: 599.99,
-                    imageUrl: 'https://via.placeholder.com/600x400'
-                },
-                {
-                    id: 5,
-                    name: 'Smart Watch',
-                    description: 'Fitness tracker and smartwatch combined',
-                    price: 249.99,
-                    imageUrl: 'https://via.placeholder.com/600x400'
-                },
-                {
-                    id: 6,
-                    name: 'Camera',
-                    description: 'Professional DSLR camera with multiple lenses',
-                    price: 1499.99,
-                    imageUrl: 'https://via.placeholder.com/600x400'
-                }
-            ];
+        // Call the API to get the item with actual image URL
+        const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/items/${id}`, {
+            cache: 'no-store', // Disable caching for fresh data
+        });
 
-            const item = items.find(item => item.id == id);
-            if (item) {
-                return item;
-            } else {
-                // Return a default item if not found
-                return {
-                    id: parseInt(id),
-                    name: `Item ${id}`,
-                    description: `This is a sample description for item ${id}. In a real application, this would come from the API.`,
-                    price: Math.floor(Math.random() * 1000) + 100,
-                    imageUrl: 'https://via.placeholder.com/600x400'
-                };
-            }
-        } else {
-            // Simulate API call to our items endpoint in development
-            const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/items/${id}`, {
-                cache: 'no-store', // Disable caching for fresh data
-            });
-
-            if (!response.ok) {
-                throw new Error('Failed to fetch item');
-            }
-
-            return await response.json();
+        if (!response.ok) {
+            throw new Error('Failed to fetch item');
         }
+
+        return await response.json();
     } catch (error) {
         console.error('Error fetching item:', error);
-        // Return mock data in case of error
-        return {
-            id: parseInt(id),
-            name: `Item ${id}`,
-            description: `This is a sample description for item ${id}. In a real application, this would come from the API.`,
-            price: Math.floor(Math.random() * 1000) + 100,
-            imageUrl: 'https://via.placeholder.com/600x400'
-        };
+        // Return fallback data with actual image URL in case of error
+        const fallbackItems = [
+            {
+                id: 1,
+                name: 'Laptop',
+                description: 'High-performance laptop for work and gaming',
+                price: 1299.99,
+                imageUrl: 'https://assets.gadgetandgear.com/upload/media/macbook-air-13-inch-m4-chip-16gb-256gb-midnight504.jpeg'
+            },
+            {
+                id: 2,
+                name: 'Smartphone',
+                description: 'Latest model smartphone with advanced features',
+                price: 899.99,
+                imageUrl: 'https://assets.gadgetandgear.com/upload/media/iphone-17-pro-deep-blue238.jpeg'
+            },
+            {
+                id: 3,
+                name: 'Headphones',
+                description: 'Noise-cancelling wireless headphones',
+                price: 299.99,
+                imageUrl: 'https://assets.gadgetandgear.com/upload/media/boAt-Noise-Cancelling-Headphones-300x200.jpeg'
+            },
+            {
+                id: 4,
+                name: 'Tablet',
+                description: 'Lightweight tablet for entertainment and productivity',
+                price: 599.99,
+                imageUrl: 'https://assets.gadgetandgear.com/upload/media/honor-pad-x7825.jpeg'
+            },
+            {
+                id: 5,
+                name: 'Smart Watch',
+                description: 'Fitness tracker and smartwatch combined',
+                price: 249.99,
+                imageUrl: 'https://assets.gadgetandgear.com/upload/media/apple-watch-se-3-starlight51.jpeg'
+            },
+            {
+                id: 6,
+                name: 'Camera',
+                description: 'Professional DSLR camera with multiple lenses',
+                price: 1499.99,
+                imageUrl: 'https://assets.gadgetandgear.com/upload/product/20211007_1633578139_984604.png'
+            }
+        ];
+
+        const item = fallbackItems.find(item => item.id == id);
+        if (item) {
+            return item;
+        } else {
+            // Return a default item if not found
+            return {
+                id: parseInt(id),
+                name: `Item ${id}`,
+                description: `This is a sample description for item ${id}. In a real application, this would come from the API.`,
+                price: Math.floor(Math.random() * 1000) + 100,
+                imageUrl: 'https://assets.gadgetandgear.com/upload/media/macbook-air-13-inch-m4-chip-16gb-256gb-midnight504.jpeg'
+            };
+        }
     }
 }
 

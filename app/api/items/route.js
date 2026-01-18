@@ -8,42 +8,42 @@ let items = [
         name: 'Laptop',
         description: 'High-performance laptop for work and gaming',
         price: 1299.99,
-        imageUrl: 'https://via.placeholder.com/300x200'
+        imageUrl: 'https://assets.gadgetandgear.com/upload/media/macbook-air-13-inch-m4-chip-16gb-256gb-midnight504.jpeg'
     },
     {
         id: 2,
         name: 'Smartphone',
         description: 'Latest model smartphone with advanced features',
         price: 899.99,
-        imageUrl: 'https://via.placeholder.com/300x200'
+        imageUrl: 'https://assets.gadgetandgear.com/upload/media/iphone-17-pro-deep-blue238.jpeg'
     },
     {
         id: 3,
         name: 'Headphones',
         description: 'Noise-cancelling wireless headphones',
         price: 299.99,
-        imageUrl: 'https://via.placeholder.com/300x200'
+        imageUrl: 'https://assets.gadgetandgear.com/upload/media/boAt-Noise-Cancelling-Headphones-300x200.jpeg'
     },
     {
         id: 4,
         name: 'Tablet',
         description: 'Lightweight tablet for entertainment and productivity',
         price: 599.99,
-        imageUrl: 'https://via.placeholder.com/300x200'
+        imageUrl: 'https://assets.gadgetandgear.com/upload/media/honor-pad-x7825.jpeg'
     },
     {
         id: 5,
         name: 'Smart Watch',
         description: 'Fitness tracker and smartwatch combined',
         price: 249.99,
-        imageUrl: 'https://via.placeholder.com/300x200'
+        imageUrl: 'https://assets.gadgetandgear.com/upload/media/apple-watch-se-3-starlight51.jpeg'
     },
     {
         id: 6,
         name: 'Camera',
         description: 'Professional DSLR camera with multiple lenses',
         price: 1499.99,
-        imageUrl: 'https://via.placeholder.com/300x200'
+        imageUrl: 'https://assets.gadgetandgear.com/upload/product/20211007_1633578139_984604.png'
     }
 ];
 
